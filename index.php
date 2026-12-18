@@ -2,6 +2,14 @@
 require 'config.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 $conn = @new mysqli($db_host, $db_user, $db_pass, $db_name);
+if (!$conn->connect_error && $_SERVER['REQUEST_METHOD'] === 'POST' && trim($_POST['name'] ?? '') !== '') {
+    $conn->set_charset('utf8mb4');
+    $stmt = $conn->prepare('INSERT INTO `user` (name) VALUES (?)');
+    $stmt->bind_param('s', $_POST['name']);
+    $stmt->execute();
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -9,6 +17,10 @@ $conn = @new mysqli($db_host, $db_user, $db_pass, $db_name);
 <body>
   <h1>Danh sach user</h1>
   <p>Nguyen Hoang Phuc - DH52301551 - D23_TH03</p>
+    <form method="post">
+    Ten: <input name="name" required>
+    <button type="submit">Them user</button>
+  </form>
   <?php if ($conn->connect_error): ?>
     <p>Loi ket noi database: <?php echo htmlspecialchars($conn->connect_error); ?></p>
   <?php else: ?>
