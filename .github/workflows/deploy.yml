@@ -1,0 +1,37 @@
+name: Deploy de03 len InfinityFree
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay source code
+        uses: actions/checkout@v4
+
+      - name: Tao file cau hinh database tu secrets
+        run: |
+          echo "<?php" > config.local.php
+          echo "\$db_host = '${{ secrets.DB_HOST }}';" >> config.local.php
+          echo "\$db_name = '${{ secrets.DB_NAME }}';" >> config.local.php
+          echo "\$db_user = '${{ secrets.DB_USER }}';" >> config.local.php
+          echo "\$db_pass = '${{ secrets.DB_PASS }}';" >> config.local.php
+
+      - name: Upload qua FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/de03/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            Dockerfile
+            docker-compose.yml
+            .dockerignore
+            init.sql
+            README.md
