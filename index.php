@@ -16,6 +16,7 @@ if (!$conn->connect_error && $_SERVER['REQUEST_METHOD'] === 'POST' && trim($_POS
 <head><meta charset="UTF-8"><title>De 03 - Danh sach user</title></head>
 <body>
   <h1>Danh sach user</h1>
+  <p>Xin chao</p>
   <p>Nguyen Hoang Phuc - DH52301551 - D23_TH03</p>
     <form method="post">
     Ten: <input name="name" required>
