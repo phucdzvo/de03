@@ -4,7 +4,7 @@ services:
     image: phucdzvo/de03:latest
     container_name: de03_web
     ports:
-      - "8090:80"
+      - "9000:80"
     environment:
       DB_HOST: db
       DB_NAME: de03
