@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    image: phucdzvo/de03:latest
+    container_name: de03_web
+    ports:
+      - "8090:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: de03
+      DB_USER: root
+      DB_PASS: root
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: de03_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: de03
+    volumes:
+      - de03_db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  de03_db_data:
